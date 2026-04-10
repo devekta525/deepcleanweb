@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Hide scrollbar on horizontal rows but keep scrolling */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 disabled:bg-gray-300;
+  }
+  .btn-secondary {
+    @apply btn border border-gray-300 text-gray-800 hover:bg-gray-50;
+  }
+  .btn-dark {
+    @apply btn bg-gray-900 text-white hover:bg-gray-800;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+  }
+  .card {
+    @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-sm;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-gray-700;
+  }
+  .section-title {
+    @apply mb-4 text-xl font-bold text-gray-900 md:text-2xl;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700;
+  }
+}
+
+/* Gradient palettes for category cards - shifted to Red/Dark tones */
+.grad-1 { background: linear-gradient(135deg, #fecaca 0%, #e01e26 100%); }
+.grad-2 { background: linear-gradient(135deg, #fca5a5 0%, #b91c1c 100%); }
+.grad-3 { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); }
+.grad-4 { background: linear-gradient(135deg, #da291c 0%, #111827 100%); }
+.grad-5 { background: linear-gradient(135deg, #1f2937 0%, #da291c 100%); }
+.grad-6 { background: linear-gradient(135deg, #000000 0%, #4b5563 100%); }
+.grad-7 { background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%); }
+.grad-8 { background: linear-gradient(135deg, #e01e26 0%, #ef4444 100%); }
+
+.grad-promo-1 { background: linear-gradient(120deg, #991b1b 0%, #e01e26 50%, #fca5a5 100%); }
+.grad-promo-2 { background: linear-gradient(120deg, #111827 0%, #374151 100%); }
+.grad-promo-3 { background: linear-gradient(120deg, #e01e26 0%, #111827 100%); }
+.grad-promo-4 { background: linear-gradient(120deg, #630d10 0%, #e01e26 100%); }
