@@ -96,6 +96,9 @@ async function run() {
     mobile: '8888888888',
     services: services.map((s) => s._id),
     hubId: hubs[0]._id,
+    city: 'Mumbai',
+    experience: 5,
+    pincode: '400001',
     isVerified: true,
     isAvailable: true,
   });

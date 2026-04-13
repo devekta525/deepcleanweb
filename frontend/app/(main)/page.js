@@ -6,6 +6,7 @@ import { useLocationStore } from '@/store/locationStore';
 import CategoryGrid from '@/components/CategoryGrid';
 import SpotlightBanner from '@/components/SpotlightBanner';
 import ServiceRow from '@/components/ServiceRow';
+import MostBookedServices from '@/components/MostBookedServices';
 
 export default function HomePage() {
   const { pincode, serviceable, setLocation } = useLocationStore();
@@ -152,20 +153,14 @@ export default function HomePage() {
       ) : (
         <>
           {/* Most booked */}
-          <ServiceRow
-            title="Most booked services"
-            services={mostBooked}
-            viewAllHref="/services"
-            size="lg"
-          />
+          <MostBookedServices title="Most Booked Services" services={mostBooked} />
 
           {/* Category rows */}
           {Object.entries(byCategory).map(([cat, list]) => (
-            <ServiceRow
+            <MostBookedServices
               key={cat}
               title={cat}
               services={list}
-              viewAllHref={`/services?category=${encodeURIComponent(cat)}`}
             />
           ))}
 
